@@ -1,0 +1,10 @@
+import { requireCurrentUser } from "../auth";
+import { redirect } from "next/navigation";
+
+export const dynamic = "force-dynamic";
+
+export default async function AdminLayout({ children }: { children: React.ReactNode }) {
+  const user = await requireCurrentUser("/admin");
+  if (user.role !== "admin" && user.role !== "support") redirect("/dashboard");
+  return children;
+}
